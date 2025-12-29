@@ -1,0 +1,35 @@
+[project]
+name = "fdu-ai-fundamentals-course-HW1"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.10.7",
+    "notebook>=7.4.7",
+    "pip>=25.3",
+    "setuptools>=80.9.0",
+    "torch>=2.9.0",
+    "torchvision>=0.24.0",
+    "wheel>=0.45.1",
+]
+
+#cu130即cuda13.0版本对应的pytorch和torchvision，
+#请根据自己的cuda版本选择对应的index，或者使用cpu版本。
+#具体版本请参考：https://pytorch.org/get-started/locally/
+
+[tool.uv.sources]
+torch = [
+{ index = "pytorch-cu130", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+torchvision = [
+{ index = "pytorch-cu130", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
